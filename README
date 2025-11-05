@@ -1,0 +1,77 @@
+# Mini AI Agent - Frontend POC
+
+This project is a simple chat interface built using React and TailwindCSS.  
+The application simulates communication with an AI agent by calling an asynchronous function named `mockAgentResponse`.  
+The agent can perform very basic operations such as:
+1. Solving simple arithmetic expressions
+2. Saving information in memory
+3. Retrieving stored memory
+
+There is no real backend. The logic is simulated in the frontend.
+
+---
+
+## How to Run
+
+1. Install dependencies:
+   npm install
+
+2. Start the development server:
+   npm start
+
+The application will run at:
+http://localhost:3000
+
+---
+
+## Folder Structure
+
+src/
+- App.jsx                  Main application component
+- MockAgent.js             Contains agent logic (calculator and memory tool)
+- Components/
+  - ChatWindow.jsx         Display messages
+  - MessageBubble.jsx      UI for individual messages
+  - InputBar.jsx           Input field and send button
+
+---
+
+## Agent Behavior
+
+The function `mockAgentResponse(prompt)` determines the action based on the text in the prompt:
+
+1. Calculator:
+   Example:
+   Input: "what is 10 plus 5"
+   Output: { result: 15 }
+
+2. Store Memory:
+   Input: "remember my cat is fluffy"
+   The agent stores: key = "cat", value = "fluffy"
+
+3. Retrieve Memory:
+   Input: "what is my cat"
+   Output: "fluffy"
+
+4. If the input does not match any known pattern:
+   Output: { error: "I do not have a tool for that." }
+
+---
+
+## Example Prompts to Test
+
+what is 10 plus 5  
+what is 4 times 6  
+remember my dog name is rocky  
+what is my dog  
+
+---
+
+## Requirements Satisfied
+
+- Functional chat UI
+- User and agent messages displayed
+- Loading indicator shown while waiting for response
+- Basic routing logic inside `mockAgentResponse`
+- State handled with React Hooks
+- TailwindCSS used for styling and styled for both mobile and desktop view
